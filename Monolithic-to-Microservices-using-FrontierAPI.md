@@ -71,9 +71,10 @@ public interface OwnerRepository extends CrudRepository<Owner, Long> {
 
 **Pet Microservice**
 ```
-@FrontierProviderRepository(guarantee="synchronous", isCacheable=false, maskedFaults=false)
+@FrontierProviderRepository
 public interface PetRepository extends CrudRepository<Pet, Long> {
 
+  @FrontierProperties(guarantee="synchronous", isCacheable=false, maskedFaults=false)
   List<Pet> findByOwner(Owner owner);
 }
 ```
