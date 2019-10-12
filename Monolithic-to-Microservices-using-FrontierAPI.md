@@ -22,7 +22,7 @@ public class OwnerService {
 ```
 public interface PetRepository extends CrudRepository<Pet, Long> {
 
-  List<Pet> findByOwner(Person owner);
+  List<Pet> findByOwner(Owner owner);
 }
 ```
 
@@ -53,14 +53,28 @@ public class OwnerService {
 ```
 
 ```
-public interface PetRepository extends CrudRepository<Pet, Long> {
+@FrontierConsumerRepository(guarantee="synchronous", isCacheable=false, maskedFaults=false)
+public interface PetRepository {
+  /* Spring supports CrudRepository, PagingAndSortingRepository, JpaRepository
+  * There's no feature to support this on FrontierAPI, so all Spring repository implementations have to be defined here
+  */
+  void save(Pet pet);
 
-  List<Pet> findByOwner(Person owner);
+  List<Pet> findByOwner(Owner owner);
 }
 ```
 
 ```
 public interface OwnerRepository extends CrudRepository<Owner, Long> {
+}
+```
+
+**Pet Microservice**
+```
+@FrontierProviderRepository(guarantee="synchronous", isCacheable=false, maskedFaults=false)
+public interface PetRepository extends CrudRepository<Pet, Long> {
+
+  List<Pet> findByOwner(Owner owner);
 }
 ```
 
