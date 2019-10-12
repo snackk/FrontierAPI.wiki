@@ -53,10 +53,10 @@ public class OwnerService {
 ```
 
 ```
-@FrontierConsumerRepository(guarantee="synchronous", isCacheable=false, maskedFaults=false)
+@FrontierConsumerRepository(entity=Pet.class)
 public interface PetRepository {
-  /* Spring supports CrudRepository, PagingAndSortingRepository, JpaRepository
-  * There's no feature to support this on FrontierAPI, so all Spring repository implementations have to be defined here
+  /* Spring supports CrudRepository, PagingAndSortingRepository, JpaRepository implementations.
+  * FrontierAPI has no plan on supporting such implementations, so all Spring repository implementations must be defined here.
   */
   void save(Pet pet);
 
