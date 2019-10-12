@@ -78,4 +78,17 @@ public interface PetRepository extends CrudRepository<Pet, Long> {
 }
 ```
 
- 
+Here what's happening behind the curtain is the annotation for the **Consumer** and **Provider**.
+
+### Provider
+The annotation will be caught by Spring BeanPostProcessor in run time, making the expression inside the annotation not compile time safe. After being caught by the BeanPostProcessor, the class will be consumed following several phases, namely:
+1. Register phase
+2. Wake phase
+
+#### Register phase
+
+* Class canonical path
+* Methods (name, return Type, variables type)
+* Annotation attributes: Guarantee, isCacheable and maskedFaults
+
+That data will be serialized into a json and a PUT request will be sent to the Frontier API. There, the sent data will be stored in Frontier's database. 
