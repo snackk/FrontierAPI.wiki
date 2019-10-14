@@ -79,17 +79,24 @@ public interface PetRepository extends CrudRepository<Pet, Long> {
 }
 ```
 
-Here what's happening behind the curtain is the annotation for the **Consumer** and **Provider**.
+Here what's happening behind the curtain for the **Consumer** and **Provider**.
 
 ### Provider
-The annotation will be caught by Spring BeanPostProcessor in run time, making the expression inside the annotation not compile time safe. After being caught by the BeanPostProcessor, the class will be consumed following several phases, namely:
+The annotation will be caught by Spring BeanPostProcessor in run time, making the expression inside the annotation not compile time safe. After being caught by the BeanPostProcessor, the class will be consumed with respect to the following several phases:
 1. Register phase
 2. Wake phase
 
 #### Register phase
-
+All of the Frontier configuration will be interpreted to provide specific logic. The data relevant here is:
 * Class canonical path
-* Methods (name, return Type, variables type)
-* Annotation attributes: Guarantee, isCacheable and maskedFaults
+* Service name
+* Methods (name, return Type, variables Type)
+* Annotation attributes: **Guarantee**, **isCacheable** and **maskedFaults** 
 
-That data will be serialized into a json and a PUT request will be sent to the Frontier API. There, the sent data will be stored in Frontier's database. 
+Based on the Return type and arguments, a serializable DTO will be created both for sending and receiving purposes, in each case. The guarantee will determine the sending protocol, and what type of Bean is to be created. 
+* Synchronous - @RestController bean
+* Asynchronous|Best-effort - RabbitMQ with different set of configuration parameters 
+Register all the configurations to be initialised in the next stage.
+
+#### Wake phase
+This phase will pick the generated configuration, based on the Register phase, and will register on the Frontier API what endpoints are being exposed, and to what purpose. This will be useful so that the Consumer side can query the Frontier API for exposed configurations.
