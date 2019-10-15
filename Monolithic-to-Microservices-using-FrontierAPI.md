@@ -33,7 +33,7 @@ public interface OwnerRepository extends CrudRepository<Owner, Long> {
 
 Now lets consider how we can migrate the above code to Microservices, using the **FrontierAPI**.
 
-**Owner Microservice**
+### Owner Microservice
 ```
 @Service
 public class OwnerService {
@@ -69,7 +69,7 @@ public interface OwnerRepository extends CrudRepository<Owner, Long> {
 }
 ```
 
-**Pet Microservice**
+### Pet Microservice
 ```
 @FrontierProviderRepository
 public interface PetRepository extends CrudRepository<Pet, Long> {
@@ -79,14 +79,16 @@ public interface PetRepository extends CrudRepository<Pet, Long> {
 }
 ```
 
-Here what's happening behind the curtain for the **Consumer** and **Provider**.
+In this example several Frontier annotations were used. Frontier annotations can be split into two major types,**Consumer** and **Provider**.
 
 ### Provider
+Provider annotations are used to expose resources with certain guarantees, those resources will be registered under the FrontierAPI.
 The annotation will be caught by Spring BeanPostProcessor in run time, making the expression inside the annotation not compile time safe. After being caught by the BeanPostProcessor, the class will be consumed with respect to the following several phases:
 1. Register phase
 2. Wake phase
 
 #### Register phase
+Register annotations are used to query FrontierAPI and contruct a client for the exposed resource based on the response configuration from the FrontierAPI.
 All of the Frontier configuration will be interpreted to provide specific logic. The data relevant here is:
 * Class canonical path
 * Service name
