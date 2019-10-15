@@ -31,7 +31,7 @@ public interface OwnerRepository extends CrudRepository<Owner, Long> {
 }
 ```
 
-Now lets consider migrating the above code to Microservices using the **FrontierAPI**.
+Now lets consider how we can migrate the above code to Microservices, using the **FrontierAPI**.
 
 **Owner Microservice**
 ```
