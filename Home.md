@@ -7,4 +7,4 @@ To the FrontierAPI, all microservices are consider participants. When a particip
 
 As an example, when a Pet Owner schedules a visit to the Vet, the Visit Service may take an optimistic approach and schedule the visit for a particular hour, even though the Vet may already have that hour filled. For this specific case the participant would register a compensation transaction in the API to undo the schedule of the appointment. 
 
-![Sequence Diagram](https://drive.google.com/uc?id=1yqqcCA3wyYjEba1n1Lz40vysvN9MfoGJ)
+![Sequence Diagram](https://drive.google.com/uc?id=1WQQ5gY67oP4ztrZoXwPl8as2IyWKry1z)
